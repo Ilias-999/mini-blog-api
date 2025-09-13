@@ -1,0 +1,8 @@
+flask
+flask-sqlalchemy
+sqlalchemy
+psycopg[binary]
+gunicorn
+pytest
+pytest-cov
+python-dotenv

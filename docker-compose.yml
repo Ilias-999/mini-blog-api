@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: blog
+      POSTGRES_PASSWORD: blog
+      POSTGRES_DB: blog
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U blog -d blog -h 127.0.0.1 || exit 1" ]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    ports:
+      - "5432:5432" # optional: expose for local tools
+    networks: [ blog_net ]
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://blog:blog@db:5432/blog
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    networks: [ blog_net ]
+
+networks:
+  blog_net:
+    driver: bridge

@@ -1,0 +1,56 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Unit test / coverage reports
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# IDE / editor junk
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+.env.*
+*.secret
+secrets.json
+
+# Logs
+*.log
+logs/
+
+# Caches
+.cache/
+.mypy_cache/
+pip-wheel-metadata/
+
+# SQLite dev DBs (if you create any)
+*.sqlite
+*.sqlite3
+
+# Docker
+*.pid
+# Don’t ignore Dockerfile / compose, just artifacts
+docker-data/
